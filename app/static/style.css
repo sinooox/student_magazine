@@ -1,0 +1,57 @@
+:root{
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --muted: #6c757d;
+  --accent: #2563eb;
+  --accent-2: #0ea5a4;
+  --radius: 12px;
+  --card-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:15px;
+  line-height:1.45;
+}
+
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;
+}
+.brand-text{font-weight:600;color:#0f172a}
+
+.card{
+  border:0;
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+}
+
+.btn{
+  border-radius:10px;
+}
+
+h1,h2,h3,h4,h5{margin:0 0 .5rem 0;font-weight:600}
+h1.h4{font-size:1.125rem}
+
+.profile-photo{width:80px;height:80px;border-radius:12px;object-fit:cover}
+
+.table td, .table th{vertical-align:middle}
+
+.card-text {
+  color:#374151;
+}
+
+@media (max-width:767.98px){
+  .brand-text{display:none}
+  header .h1{font-size:1rem}
+  .profile-photo{width:64px;height:64px}
+}
+
+.text-muted{color:var(--muted) !important}
+.small{font-size:.85rem}

@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% block title %}Профиль{% endblock %}
+
+{% block header %}
+  <div class="d-flex align-items-center gap-3">
+    <i class="bi bi-person-fill"></i>
+    <div>
+      <h2 class="h5 mb-0">{{ current_user.display_name }}</h2>
+      <div class="text-muted small">{{ current_user.login }}</div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><strong>Роль:</strong>
+          {% if current_user.role.value == 'reader' %}читатель
+          {% elif current_user.role.value == 'editor' %}редактор
+          {% elif current_user.role.value == 'admin' %}администратор
+          {% endif %}
+        </p>
+        <p><strong>Количество постов:</strong> {{ current_user.posts|length }}</p>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('auth.change_password') }}">Сменить пароль</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6>Ваши статьи</h6>
+        {% if current_user.posts %}
+          <ul class="list-group list-group-flush">
+            {% for p in current_user.posts %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-medium">
+                    <a href="{{ url_for('posts.show', post_id=p.id) }}" class="text-decoration-none">
+                      {{ p.title }}
+                    </a>
+                  </div>
+                  <small class="text-muted">{{ p.created_at.strftime('%d.%m.%y %H:%M') }}</small>
+                </div>
+                <div class="d-flex gap-2">
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('posts.newpost') }}?edit={{ p.id }}">Редактировать</a>
+                  <form action="{{ url_for('posts.delete_post', post_id=p.id) }}" method="post" onsubmit="return confirm('Удалить?')">
+                    {{ csrf.hidden_tag() }}
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                  </form>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted small">У вас ещё нет публикаций.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

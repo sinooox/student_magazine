@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}Новый пост{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-10">
+    <h4 id="formTitle" class="mb-3">{{ 'Редактировать пост' if form.id.data else 'Создать новый пост' }}</h4>
+    <form method="post" class="card p-3 shadow-sm">
+      {{ form.csrf_token }}
+      {{ form.id }}
+      <div class="mb-3">
+        <label class="form-label">Заголовок</label>
+        {{ form.title(class="form-control") }}
+        {% for err in form.title.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Категория</label>
+        {{ form.category(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Краткое описание</label>
+        {{ form.preview(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Текст поста</label>
+        {{ form.content(class="form-control", rows=8) }}
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary">Опубликовать</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('posts.index') }}">Отменить</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
